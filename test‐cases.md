@@ -28,10 +28,6 @@
     -
   steps:
     - Нажимаем на кнопку "Sign in with Github"
-    - Вводим email
-    - Вводим пароль
-    - Подтверждаем пароль
-    - Нажимаем кнопку «Submit»
   expected-result: |
     Пользователь должен попасть на главную страницу
 
@@ -40,7 +36,7 @@
   requirement: |
     При корректном вводе данных пользователь должен быть авторизован на сайте
   prerequisites: |
-    открыта страница https://codebattle.hexlet.io/session/new?locale=en&next=%2Fremind_password
+    открыта страница https://codebattle.hexlet.io/session/new?locale=en&next=%2Fremind_password и пользователь был зарегистрирован на сайте ранее
   test-data: | 
     Email = mokinao@inbox.ru
     Password = poiu7777777
@@ -84,7 +80,7 @@
     Сообщение должно отправится в чат
 
 - summary: |
-    Успешное отправление личного сообщения в общий чат
+    Успешное отправление сообщения в общий чат
   requirement: |
     Пользователь может отправлять сообщения в общий чат
   prerequisites:
@@ -92,9 +88,7 @@
   test-data: |
     - 
   steps:
-    - Находим слева внизу посередине сайта окно для сообщений
-    - кликаем левой кнопкой мыши по пользователю, кому хотим отправить сообщение
-    - кликаем по кнопке выбора получателя сообщения
+    - Находим в левом нижнем углу сайта окно для сообщений
     - в выпадающем списке выбираем "General"
     - набираем текс "Hello"
     - нажимаем "Send"
@@ -203,7 +197,7 @@
   requirement: |
     Пользователь должен иметь возможность принимать приглашение на игру
   prerequisites:
-    главная страница сайта https://codebattle.hexlet.io/session/new?locale=en&next=%2F и пользователю отправлено приглашение
+    открыта главная страница сайта https://codebattle.hexlet.io/session/new?locale=en&next=%2F и пользователю отправлено приглашение
   test-data: |
     - 
   steps:
@@ -218,7 +212,7 @@
   requirement: |
     Пользователь должен иметь возможность отклонять приглашение на игру
   prerequisites:
-    главная страница сайта https://codebattle.hexlet.io/session/new?locale=en&next=%2F и пользователю отправлено приглашение
+    открыта главная страница сайта https://codebattle.hexlet.io/session/new?locale=en&next=%2F и пользователю отправлено приглашение
   test-data: |
     - 
   steps:
@@ -229,7 +223,7 @@
      Остается главная страница
 
 - summary: |
-    Успешный выбор языка программирования в игре
+    Успешный выбор языка программирования для игры
   requirement: |
     Пользователь должен иметь возможность выбирать язык в запущенной игре
   prerequisites:
@@ -328,3 +322,176 @@
     - Кликаем по ней
   expected-result: |
     Появляется поле "Result output"
+
+- summary: |
+    Проверка отображения спиннера при низкой скорости интернета
+  requirement: |
+    При низкой скорости интернета при загрузке страницы должен отображаться спиннер
+  prerequisites: |
+    Открыта страница https://codebattle.hexlet.io/#lobby в браузере Google Chrome
+  test-data: |
+    -
+  steps:
+    - Открываем инструмент разработчика
+    - Во вкладке Network выбираем Slow 3G
+    - Перезагружаем страницу
+  expected-result: |
+    Должен появится спиннер, который пропадает с полной загрузкой страницы
+    #аналогичная проверка для остальных популярных браузеров: Edge, Mozilla Firefox
+
+- summary: |
+    Проверка наличия мобильной версии сайта
+  requirement: |
+    Сайт должен иметь мобильную версию 
+  prerequisites: |
+    Открыта страница https://codebattle.hexlet.io/#lobby в браузере Google Chrome
+  test-data: |
+    -
+  steps:
+    - Открываем инструмент разработчика
+    - Во вкладке Dimensions выбираем различные устройства
+  expected-result: |
+    Страница должна отображаться на экране мобильного устройства корректно, все поля отображаются полностью
+    #аналогичная проверка для остальных популярных браузеров: Edge, Mozilla Firefox
+
+- summary: |
+    Успешный перевод условия задачи с английского языка на русский
+  requirement: |
+    Сайт должен переключаться на разные языки
+  prerequisites: |
+    Открыта страница https://codebattle.hexlet.io/games/ с игрой
+  test-data: |
+    -
+  steps:
+    - Нажимаем на кнопку перевода языка
+    - Выбираем "Russian"
+  expected-result: |
+    Условие задачи должно появиться на русском языке
+
+- summary: |
+    Проверка кроссбраузерности
+  requirement: |
+    Страница должна корректно отображаться во всех актуальных браузерах
+  prerequisites: |
+    Установлены браузеры Edge, Mozilla Firefox, Google Chrome 
+  test-data: |
+    Страница https://codebattle.hexlet.io/#lobby
+  steps:
+    - Открываем браузер Edge
+    - Переходим на страницу https://codebattle.hexlet.io/#lobby
+    - Открываем браузер Mozilla Firefox
+    - Переходим на страницу https://codebattle.hexlet.io/#lobby
+    - Открываем браузер Google Chrome
+    - Переходим на страницу https://codebattle.hexlet.io/#lobby
+  expected-result: |
+    Приложение должно корректно отображаться и функционировать во всех браузерах
+
+- summary: |
+    Проверка работы скроллинга
+  requirement: |
+    Страница должна прокручиваться вниз при использовании скролла
+  prerequisites: |
+    Открыта страница https://codebattle.hexlet.io/#lobby
+  test-data: |
+    -
+  steps:
+    - Нажимаем на кнопку скролла и ведём указатель мыши вниз 
+  expected-result: |
+    Выводится нижняя часть страницы
+
+- summary: |
+    Сайт должен отображать таблицу лидеров
+  requirement: |
+    Сайт должен отображать таблицу лидеров за неделю/месяц
+  prerequisites: |
+    Открыта страница https://codebattle.hexlet.io/#lobby
+  test-data: |
+    -
+  steps:
+    - находим справа поле LEADERBOARD
+    - Внизу окна нажимаем на кнопку "Top list"
+  expected-result: |
+    Выводится информация по игрокам по рейтингу по убыванию
+
+- summary: |
+    Сайт должен отображать список всех задач
+  requirement: |
+    Сайт должен отображать все задачи, размещенные на сайте
+  prerequisites: |
+    Открыта страница https://codebattle.hexlet.io/games/
+  test-data: |
+    -
+  steps:
+    - нажимаем на иконку пользователя
+    - в выпадающем списке выбираем "Tasks"
+  expected-result: |
+    Выводится список задач
+
+- summary: |
+    Успешный просмотр хода текущей игры
+  requirement: |
+    - Пользователь может просматривать ход текущей игры
+  prerequisites: |
+    Открыта страница https://codebattle.hexlet.io/#lobby
+  test-data: |
+    -
+  steps:
+    - во вкладке LOBBY выбираем игру со статусом "Show"
+  expected-result: 
+    Открывается текущая игра
+
+- summary: |
+    Успешный просмотр расписания предстоящих турниров
+  requirement: |
+    - Сайт должен отображать расписание предстоящих турниров
+  prerequisites: |
+    Открыта страница https://codebattle.hexlet.io/#lobby
+  test-data: |
+    -
+  steps:
+    - в шапке окна игр заходим во вкладку "TOURNAMENTS"
+  expected-result: 
+    На экране отображается информация о турнирах
+
+- summary: |
+    Успешный просмотр инструкции перед началом игры
+  requirement: |
+    - Сайт должен отображать инструкцию перед началом игры
+  prerequisites: |
+    Открыта страница https://codebattle.hexlet.io/games/ с запущенной игрой
+  test-data: |
+    -
+  steps:
+    - в шапке окна игры нажимаем на кнопку "Show guide"
+  expected-result: 
+    Выводится поэтапная инструкция к игре
+
+- summary: |
+    Успешное добавление задачи в Task packs
+  requirement: |
+    - Пользователь может добавлять новые задачи от своего имени
+  prerequisites: |
+    Открыта страница https://codebattle.hexlet.io/#lobby
+  test-data: |
+    -
+  steps:
+    - Нажимаем на иконку профиля
+    - в выпавшем списке выбираем "Task"
+    - кликаем по "Create new task"
+    - в поле "Task" вводим название задачи
+    - в поле "Description" вводим условие 
+    - в поле "Input parameters types" вводим тип вводимых данных
+    - в поле "Output parameter type" вводим тип выводимых данных
+    - в поле "Example" вводим три примера
+    - кликаем по кнопке "Testing"
+    - в окне редактора вводим решение 
+    - нажимаем на кнопку "Check button"
+    - Кликаем по кнопке "Save"
+    - в всплывающем окне выбираем "Confirm"
+  expected-result: 
+    Задача появляется в списке задач
+
+
+
+
+    
